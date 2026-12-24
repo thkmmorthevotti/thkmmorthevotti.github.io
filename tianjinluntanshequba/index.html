@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天津论坛社区_天津本地生活交流_海河城市话题讨论</title>
+<meta name="description" content="天津论坛社区是面向天津本地居民的交流平台，涵盖海河生活、津门美食、问答互助与同城活动，聚合真实话题与本地资讯。">
+<meta name="keywords" content="天津论坛社区,天津本地生活,海河城市话题,同城活动">
+<meta name="theme-color" content="#123a5c">
+<meta property="og:title" content="天津论坛社区_天津本地生活交流_海河城市话题讨论">
+<meta property="og:description" content="天津论坛社区是面向天津本地居民的交流平台，涵盖海河生活、津门美食、问答互助与同城活动。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.tianjin-forum.example/">
+<style>
+:root{
+  --brand:#123a5c;
+  --brand-2:#1f6f8b;
+  --accent:#e08a3c;
+  --accent-2:#f2b877;
+  --ink:#1d2a35;
+  --ink-soft:#4a5a68;
+  --line:#dbe3e9;
+  --bg:#eef3f7;
+  --card:#ffffff;
+  --ok:#2c7a5b;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(18,58,92,.10);
+  --shadow-lg:0 16px 40px rgba(18,58,92,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-size:clamp(15px,.6rem + .55vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{list-style:none;margin:0;padding:0}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.6rem;top:.6rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-row{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.55rem;flex:0 0 auto}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2) 60%,var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(18,58,92,.28);
+}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.25rem;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-soft);
+  font-weight:600;font-size:.95rem;transition:.22s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:#e3edf5;color:var(--brand);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.search{
+  display:flex;align-items:center;gap:.4rem;background:#f4f8fb;border:1px solid var(--line);
+  border-radius:999px;padding:.28rem .35rem .28rem .8rem;
+}
+.search input{
+  border:0;background:transparent;outline:none;font:inherit;font-size:.92rem;width:clamp(90px,14vw,170px);
+  color:var(--ink);
+}
+.search button{
+  border:0;background:var(--brand-2);color:#fff;border-radius:999px;padding:.34rem .85rem;
+  font:inherit;font-size:.85rem;cursor:pointer;transition:.2s;
+}
+.search button:hover{background:var(--brand)}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(10,38,62,.92),rgba(18,58,92,.7) 45%,rgba(31,111,139,.55)),
+    url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.2rem,5vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 -1px 0;height:70px;
+  background:linear-gradient(to top,var(--bg),transparent);
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.85rem,1rem + 3vw,3rem);line-height:1.25;margin:0 0 .9rem;letter-spacing:.5px}
+.hero h1 span{color:var(--accent-2)}
+.hero p{font-size:clamp(1rem,.9rem + .35vw,1.12rem);color:#dbe9f3;margin:0 0 1.6rem;max-width:46ch}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;border-radius:999px;padding:.72rem 1.5rem;font-weight:700;font-size:.98rem;
+  transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#2a1600;box-shadow:0 8px 22px rgba(224,138,60,.42)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(224,138,60,.5);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2.2rem;max-width:520px}
+.hero-stats div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:.8rem .9rem}
+.hero-stats b{display:block;font-size:clamp(1.15rem,.9rem + .9vw,1.6rem);color:#fff;line-height:1.3}
+.hero-stats span{font-size:.8rem;color:#c6dcec}
+.hero-card{
+  background:rgba(255,255,255,.94);color:var(--ink);border-radius:18px;padding:1.2rem;
+  box-shadow:var(--shadow-lg);
+}
+.hero-card h2{font-size:1.02rem;margin:0 0 .8rem;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.hero-card h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--accent)}
+.hot-list li{display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.hot-list li:last-child{border-bottom:0}
+.hot-list i{
+  font-style:normal;flex:0 0 24px;height:24px;border-radius:8px;background:#e8f1f7;color:var(--brand-2);
+  display:grid;place-items:center;font-size:.78rem;font-weight:700;
+}
+.hot-list li:nth-child(1) i,.hot-list li:nth-child(2) i,.hot-list li:nth-child(3) i{background:var(--accent);color:#fff}
+.hot-list a{color:var(--ink);font-weight:600}
+.hot-list a:hover{color:var(--brand-2)}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:760px;margin-bottom:2rem}
+.sec-tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--brand-2);
+  background:#e2eef6;border-radius:999px;padding:.22rem .78rem;margin-bottom:.7rem;text-transform:uppercase;
+}
+.sec-head h2{font-size:clamp(1.4rem,.95rem + 1.6vw,2.05rem);margin:0 0 .6rem;line-height:1.3;color:var(--brand)}
+.sec-head p{margin:0;color:var(--ink-soft)}
+
+/* filter */
+.filters{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.4rem 1rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(18,58,92,.24)}
+.chip:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+
+/* grid cards */
+.grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{
+  background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+  box-shadow:var(--shadow);
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#bcd3e2}
+.card:focus-within{box-shadow:var(--shadow-lg);border-color:var(--brand-2)}
+.thumb{position:relative;aspect-ratio:16/10;background:#dde7ee;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.75rem;left:.75rem;background:rgba(18,58,92,.88);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.22rem .68rem;border-radius:999px;letter-spacing:.5px;
+}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.card h3{margin:0;font-size:1.08rem;line-height:1.45;color:var(--brand)}
+.card p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.card-meta{font-size:.8rem;color:#7a8b99;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.actions{margin-top:auto;display:flex;gap:.5rem;align-items:center;padding-top:.7rem;border-top:1px dashed var(--line)}
+.act{
+  border:1px solid var(--line);background:#f7fafc;color:var(--ink-soft);border-radius:999px;
+  padding:.3rem .75rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand-2);background:#eaf3f9}
+.act.liked{background:#fdecec;border-color:#e7a1a1;color:#c0392b}
+.act.saved{background:#eaf7f0;border-color:#8fc3a9;color:var(--ok)}
+.act:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+
+/* topics strip */
+.topics{background:linear-gradient(160deg,#0e3350,#155272 55%,#1f6f8b);color:#fff}
+.topics .sec-head h2,.topics .sec-tag{color:#fff}
+.topics .sec-tag{background:rgba(255,255,255,.18)}
+.topics .sec-head p{color:#cfe2ee}
+.topics-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.topic{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);
+  padding:1.2rem;transition:.25s;
+}
+.topic:hover{background:rgba(255,255,255,.16);transform:translateY(-4px)}
+.topic h3{margin:0 0 .5rem;font-size:1.06rem;color:#ffe0bd}
+.topic p{margin:0 0 .9rem;font-size:.92rem;color:#d3e4ef}
+.topic .kpi{font-size:.82rem;color:#9fc4db;font-weight:700}
+
+/* faq */
+.faq{margin-top:1.6rem;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;padding:1rem 1.15rem;font-weight:700;font-size:1rem;color:var(--brand);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:.2s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-size:1.3rem;color:var(--accent);line-height:1;transition:transform .25s;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{background:#f4f9fc}
+.faq summary:focus-visible{outline:3px solid var(--accent-2);outline-offset:-3px}
+.faq .answer{padding:0 1.15rem 1.1rem;color:var(--ink-soft);font-size:.95rem}
+.faq .answer p{margin:0}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.about-grid img{border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.about-list li{position:relative;padding-left:1.7rem;margin-bottom:.85rem;color:var(--ink-soft)}
+.about-list li::before{
+  content:"✓";position:absolute;left:0;top:.1rem;width:1.15rem;height:1.15rem;border-radius:50%;
+  background:var(--brand-2);color:#fff;font-size:.75rem;display:grid;place-items:center;
+}
+.about-list b{color:var(--brand)}
+
+/* stats band */
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem}
+.band div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center;box-shadow:var(--shadow)}
+.band b{display:block;font-size:clamp(1.3rem,1rem + 1.2vw,1.9rem);color:var(--brand);line-height:1.3}
+.band span{font-size:.86rem;color:var(--ink-soft)}
+
+/* cta */
+.cta{
+  background:linear-gradient(120deg,#123a5c,#1f6f8b 70%,#2c8ba8);
+  color:#fff;border-radius:20px;padding:clamp(1.8rem,4vw,2.8rem);text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta h2{margin:0 0 .7rem;font-size:clamp(1.35rem,1rem + 1.4vw,1.9rem)}
+.cta p{margin:0 auto 1.5rem;max-width:60ch;color:#d5e6f1}
+
+/* footer */
+footer.site{background:#0d2b42;color:#b6cad9;padding:2.6rem 0 1.6rem;margin-top:2.5rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer.site h4{color:#fff;margin:0 0 .9rem;font-size:1rem}
+footer.site a{color:#b6cad9}
+footer.site a:hover{color:#fff}
+.foot-grid li{margin-bottom:.5rem;font-size:.9rem}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;
+}
+
+/* toast, modal, top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.28s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(9,26,40,.6);display:grid;place-items:center;padding:1.2rem;
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;
+}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-box{
+  background:#fff;border-radius:16px;padding:1.6rem;max-width:420px;width:100%;box-shadow:var(--shadow-lg);
+  transform:translateY(12px);transition:.25s;
+}
+.modal.show .modal-box{transform:translateY(0)}
+.modal-box h3{margin:0 0 .5rem;color:var(--brand);font-size:1.1rem}
+.modal-box p{margin:0 0 1.1rem;color:var(--ink-soft);font-size:.93rem}
+.modal-box input{
+  width:100%;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;font:inherit;
+  font-size:.95rem;outline:none;margin-bottom:1rem;
+}
+.modal-box input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(31,111,139,.15)}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+.btn-sm{padding:.5rem 1.1rem;font-size:.9rem;border-radius:10px}
+.btn-line{background:#fff;border:1px solid var(--line);color:var(--ink-soft)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transition:.28s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2);transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .about-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav.main{width:100%;flex-basis:100%;display:none;margin-left:0}
+  nav.main.open{display:block;animation:fade .22s ease-out}
+  nav.main ul{flex-direction:column;gap:.2rem;padding:.5rem 0}
+  nav.main a{padding:.62rem .9rem;border-radius:10px}
+  .search{order:3;width:100%;margin:0 0 .6rem}
+  .search input{width:100%}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .card-meta{gap:.5rem}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr}
+  .btn{width:100%;text-align:center}
+  .hero-cta{flex-direction:column}
+}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <div class="logo"><span class="mark">津</span>天津论坛社区</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#topics" class="active">热议话题</a></li>
+        <li><a href="#posts">社区内容</a></li>
+        <li><a href="#scene">话题场景</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#about">关于社区</a></li>
+      </ul>
+    </nav>
+    <form class="search" id="siteSearch" role="search">
+      <label for="q" class="skip">搜索社区内容</label>
+      <input id="q" type="search" placeholder="搜索美食、活动、问答…" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="topics">
+    <div class="wrap hero-inner">
+      <div>
+        <h1>天津论坛社区，把海河边的日常聊成<span>城市共识</span></h1>
+        <p>从劝业场的老字号到滨海新区的通勤节奏，从煎饼果子的甜面酱再到五大道周末的市集，天津论坛社区把本地人的真实经验、生活求助与同城活动聚在一起。在这里，每个提问都有人接得住。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#posts">浏览社区内容</a>
+          <a class="btn btn-ghost" href="#scene">看看热门场景</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12.6万</b><span>注册本地居民</span></div>
+          <div><b>4,800+</b><span>本周新增讨论</span></div>
+          <div><b>16区</b><span>覆盖天津全部市辖区</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="本周社区热议">
+        <h2>本周热议榜</h2>
+        <ul class="hot-list">
+          <li><i>1</i><a href="#posts">和平区早餐地图：哪家的锅巴菜更有嚼劲？</a></li>
+          <li><i>2</i><a href="#posts">地铁11号线沿线租房性价比实测</a></li>
+          <li><i>3</i><a href="#posts">带娃逛自然博物馆，错峰时间安排分享</a></li>
+          <li><i>4</i><a href="#posts">海河边夜跑路线推荐，避开人流高峰期</a></li>
+          <li><i>5</i><a href="#posts">周末去武清采摘，自驾停车怎么找</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="posts">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">社区内容</span>
+        <h2>天津论坛社区每天都在聊什么</h2>
+        <p>下方内容由本地居民发布与维护，按话题分类整理。你可以使用筛选标签查看不同方向的讨论，也可以直接搜索关键词。每一条内容都保留了发帖时间与互动数据，方便判断时效。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="内容标签筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="food">津门美食</button>
+        <button class="chip" data-filter="life">生活服务</button>
+        <button class="chip" data-filter="event">同城活动</button>
+        <button class="chip" data-filter="ask">问答求助</button>
+        <button class="chip" data-filter="traffic">交通出行</button>
+      </div>
+
+      <p id="filterHint" class="card-meta" style="margin-bottom:1.2rem" aria-live="polite">当前显示：全部内容，共 6 条</p>
+
+      <div class="grid" id="postGrid">
+
+        <article class="card" data-cat="food">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70" alt="天津街头刚出锅的煎饼果子与绿豆面香气" loading="lazy" width="800" height="500">
+            <span class="badge">津门美食</span>
+          </div>
+          <div class="card-body">
+            <h3>煎饼果子到底要不要加脆饼？本地老饕的两种流派</h3>
+            <p>连续吃了两周之后发现，绿豆面比例和酱料厚薄才是关键。整理了和平、南开、红桥三区八家摊位的出摊时间，早六点到九点半最稳。</p>
+            <div class="card-meta"><span>发布 2026-12-21</span><span>326 人参与</span></div>
+            <div class="actions">
+              <button class="act like" data-count="128">👍 有用 <span>128</span></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="#posts">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="life">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=70" alt="天津老小区与新建住宅并排的城市街景" loading="lazy" width="800" height="500">
+            <span class="badge">生活服务</span>
+          </div>
+          <div class="card-body">
+            <h3>河西租房的三个隐藏成本，很多人签约前都没算</h3>
+            <p>取暖费、物业费和通勤时间成本加起来，往往比月租差价更明显。社区里有租客整理了一份逐月开销对比表，供准备换房的朋友参考。</p>
+            <div class="card-meta"><span>发布 2026-12-20</span><span>214 人收藏</span></div>
+            <div class="actions">
+              <button class="act like" data-count="96">👍 有用 <span>96</span></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="#posts">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="event">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=70" alt="天津周末市集人群与手作摊位" loading="lazy" width="800" height="500">
+            <span class="badge">同城活动</span>
+          </div>
+          <div class="card-body">
+            <h3>本周末三场同城活动：市集、咖啡品鉴与老建筑导览</h3>
+            <p>五大道周边的手作市集上午氛围更好，下午两点后人流明显增加。咖啡品鉴场次需要提前报名，导览活动则建议穿舒适的鞋，全程约两小时。</p>
+            <div class="card-meta"><span>发布 2026-12-19</span><span>412 人报名</span></div>
+            <div class="actions">
+              <button class="act like" data-count="157">👍 有用 <span>157</span></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="#posts">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="traffic">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=70" alt="天津清晨的城市道路与早高峰通勤车流" loading="lazy" width="800" height="500">
+            <span class="badge">交通出行</span>
+          </div>
+          <div class="card-body">
+            <h3>滨海新区通勤实录：自驾、班车与地铁的时间对照</h3>
+            <p>同一目的地，三种方式在不同时段差别很大。帖子记录了连续十天的出门时间与到达时间，也附上了几个容易被忽略的换乘节点。</p>
+            <div class="card-meta"><span>发布 2026-12-18</span><span>189 人参与</span></div>
+            <div class="actions">
+              <button class="act like" data-count="73">👍 有用 <span>73</span></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="#posts">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ask">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=70" alt="天津论坛社区用户在小桌前整理笔记本与问题清单" loading="lazy" width="800" height="500">
+            <span class="badge">问答求助</span>
+          </div>
+          <div class="card-body">
+            <h3>求助：孩子转学需要准备哪些材料，流程走多久？</h3>
+            <p>已经在社区里收到十几条回复，有家长分享了办理顺序和时间节点，也提醒了房产证明与居住证明的细节差异。帖子持续更新中。</p>
+            <div class="card-meta"><span>发布 2026-12-17</span><span>21 条回复</span></div>
+            <div class="actions">
+              <button class="act like" data-count="54">👍 有用 <span>54</span></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="#posts">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="food">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt="天津居民区附近的小馆子招牌与灶台烟火气" loading="lazy" width="800" height="500">
+            <span class="badge">津门美食</span>
+          </div>
+          <div class="card-body">
+            <h3>居民区里的家常小馆，人均四十能吃到什么</h3>
+            <p>没什么网红装修，但菜量和火候都实在。老爆三、独面筋、醋椒豆腐是点单率最高的三道，午市比晚市更安静，适合带长辈。</p>
+            <div class="card-meta"><span>发布 2026-12-16</span><span>268 人打卡</span></div>
+            <div class="actions">
+              <button class="act like" data-count="110">👍 有用 <span>110</span></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="#posts">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p id="emptyHint" hidden style="text-align:center;color:var(--ink-soft);padding:2rem 0">没有找到匹配的内容，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section class="topics" id="scene">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">话题场景</span>
+        <h2>天津论坛社区的四个日常切面</h2>
+        <p>论坛社区的价值不在于信息量，而在于信息是否真的被验证过。下面四个场景，是天津居民最常回来查看的内容方向。</p>
+      </div>
+      <div class="topics-grid">
+        <div class="topic">
+          <h3>海河生活</h3>
+          <p>沿河步道哪段适合骑行、哪段晚上灯光更柔和，居民会按季节更新自己的路线心得，周末客流变化也被持续记录。</p>
+          <span class="kpi">日均 60+ 条讨论</span>
+        </div>
+        <div class="topic">
+          <h3>津门美食</h3>
+          <p>不止于小吃，从早点到夜宵摊，从老字号到社区小馆，评价更看重出摊时间、排队长度与口味稳定性。</p>
+          <span class="kpi">累计 3,700+ 帖</span>
+        </div>
+        <div class="topic">
+          <h3>同城活动</h3>
+          <p>市集、展览、亲子活动与志愿活动会在社区提前汇总，报名方式与交通停车建议一并附上，减少临时踩坑。</p>
+          <span class="kpi">每周 12 场活动</span>
+        </div>
+        <div class="topic">
+          <h3>问答互助</h3>
+          <p>办事流程、证件材料、就医挂号、家电维修等具体问题，往往由有经验的人用几百字讲清楚，回复质量普遍较高。</p>
+          <span class="kpi">平均 4.2 条有效回复</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">常见问答</span>
+        <h2>第一次来天津论坛社区怎么用</h2>
+        <p>以下问题来自新用户的常见疑问，点击标题即可展开查看说明。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>天津论坛社区的内容是否都在天津本地？</summary>
+          <div class="answer"><p>讨论内容以天津各区县的生活场景为主，包括和平、南开、河西、河北、红桥、滨海新区等地。跨区域比较类话题会注明涉及的具体区域，方便判断信息是否适用于自己的居住地。</p></div>
+        </details>
+        <details>
+          <summary>发帖需要注册账号吗？</summary>
+          <div class="answer"><p>浏览与搜索不需要注册。发布内容、参与活动报名和收藏帖子需要注册账号，以便系统保留你的发帖记录与收藏夹，也便于社区版主处理后续反馈。</p></div>
+        </details>
+        <details>
+          <summary>如何判断一条内容的可信度？</summary>
+          <div class="answer"><p>每条内容都显示发布时间与参与人数，较新的内容通常更具时效性。对于办事流程、价格与服务类信息，建议交叉查看多条回复后再做决定。</p></div>
+        </details>
+        <details>
+          <summary>社区对广告与推广内容有什么限制？</summary>
+          <div class="answer"><p>社区鼓励分享真实消费体验与实用信息，对明显带有引流性质的推广内容会做折叠处理。用户可通过帖子下方的举报入口提交反馈，由版主复核。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <span class="sec-tag">关于社区</span>
+          <h2>我们只做一件事：让本地问题得到具体答案</h2>
+          <p style="color:var(--ink-soft)">天津论坛社区成立于本地居民的真实需求之上。与其追求热闹，我们更关注内容能不能落地：去哪办、几点去、要带什么、多少钱、多久能办好。社区的版块结构与推荐机制，都是围绕“可执行”来设计的。</p>
+          <ul class="about-list">
+            <li><b>地理颗粒度细</b>：内容标注到区和主要街道，便于按自己所在位置筛选。</li>
+            <li><b>时效标注清晰</b>：每条内容保留发布时间，过时信息会被提醒或折叠。</li>
+            <li><b>互动状态可见</b>：点赞、收藏与链接复制都会即时反馈，方便二次查找。</li>
+            <li><b>移动端优先</b>：手机端导航可折叠、搜索框固定易用，通勤路上也能快速浏览。</li>
+          </ul>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=70" alt="天津城市天际线与海河沿岸建筑群的城市风光" loading="lazy" width="900" height="600">
+        </div>
+      </div>
+      <div class="band">
+        <div><b>16</b><span>覆盖市辖区</span></div>
+        <div><b>38</b><span>细分话题标签</span></div>
+        <div><b>72小时</b><span>求助平均解决周期</span></div>
+        <div><b>98%</b><span>内容原创占比</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>带一个具体问题来，天津论坛社区给你具体答案</h2>
+        <p>无论是想找一家还没被吃腻的早点铺，还是想确认一项办事流程的最新要求，都可以在社区里发帖提问，或者先搜索看看有没有人已经聊过。</p>
+        <div class="hero-cta" style="justify-content:center">
+          <button class="btn btn-primary" id="postBtn">发布你的问题</button>
+          <button class="btn btn-ghost" id="shareBtn">复制社区主页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>天津论坛社区</h4>
+        <p style="font-size:.9rem;margin:0 0 .8rem;color:#9db7c9">面向天津本地居民的交流社区，聚焦真实生活经验、同城活动与问答互助。内容由社区成员共同维护，持续更新。</p>
+        <p style="font-size:.85rem;color:#7f9bad">关键词覆盖：天津论坛社区、天津本地生活、海河城市话题、同城活动</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#topics">热议话题</a></li>
+          <li><a href="#posts">社区内容</a></li>
+          <li><a href="#scene">话题场景</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#about">关于社区</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#posts">浏览最新讨论</a></li>
+          <li><a href="#faq">查看使用说明</a></li>
+          <li><a href="#about">了解社区规则</a></li>
+          <li><a href="#topics">查看本周热榜</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 天津论坛社区 · 本地生活交流平台</span>
+      <span>页面数据更新于 2026-12-24</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+  <div class="modal-box">
+    <h3 id="postModalTitle">发布你的问题</h3>
+    <p>请用一句话描述你遇到的天津本地问题，例如“河西区有什么靠谱的空调维修”。提交后将进入社区待发布列表。</p>
+    <label for="postInput" class="skip">问题内容</label>
+    <input id="postInput" type="text" placeholder="例如：南开区哪里能修老式洗衣机？">
+    <div class="modal-actions">
+      <button class="btn btn-sm btn-line" id="postCancel">取消</button>
+      <button class="btn btn-sm btn-primary" id="postConfirm">提交</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 导航';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#postGrid .card');
+  var hint = document.getElementById('filterHint');
+  var emptyHint = document.getElementById('emptyHint');
+  function filterCards(cat, keyword){
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (cat === 'all') || (card.dataset.cat === cat);
+      var text = card.textContent.toLowerCase();
+      var keyOk = !keyword || text.indexOf(keyword) !== -1;
+      var visible = catOk && keyOk;
+      card.style.display = visible ? '' : 'none';
+      card.hidden = !visible;
+      if(visible) shown++;
+    });
+    hint.textContent = '当前显示：' + (cat === 'all' ? '全部内容' : '分类内容') +
+      (keyword ? '（搜索“' + keyword + '”）' : '') + '，共 ' + shown + ' 条';
+    emptyHint.hidden = shown !== 0;
+    cards.forEach(function(c){ if(c.style.display === 'none') c.style.display = 'none'; });
+  }
+  var currentCat = 'all';
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.filter;
+      var kw = document.getElementById('q').value.trim().toLowerCase();
+      filterCards(currentCat, kw);
+    });
+  });
+
+  /* 搜索 */
+  var searchForm = document.getElementById('siteSearch');
+  var qInput = document.getElementById('q');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var kw = qInput.value.trim().toLowerCase();
+    filterCards(currentCat, kw);
+    document.getElementById('posts').scrollIntoView({behavior:'smooth', block:'start'});
+    if(kw){
+      showToast(kw ? '已筛选包含“' + qInput.value.trim() + '”的内容' : '已显示全部内容');
+    } else {
+      showToast('已显示全部内容');
+    }
+  });
+  qInput.addEventListener('input', function(){
+    filterCards(currentCat, qInput.value.trim().toLowerCase());
+  });
+
+  /* 点赞 / 收藏 / 复制 */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(err){}
+      document.body.removeChild(ta); resolve();
+    });
+  }
+
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.count, 10);
+      var on = btn.classList.toggle('liked');
+      span.textContent = on ? base + 1 : base;
+      btn.firstChild.textContent = on ? '👍 已赞 ' : '👍 有用 ';
+      showToast(on ? '已标记为有用' : '已取消标记');
+    });
+  });
+
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入你的收藏夹' : '已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('.act.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = location.origin + location.pathname + (btn.dataset.link || '');
+      copyText(url).then(function(){ showToast('链接已复制到剪贴板'); });
+    });
+  });
+
+  /* 主 CTA 复制链接 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    copyText(location.href).then(function(){ showToast('社区主页链接已复制'); });
+  });
+
+  /* 投稿/发帖弹窗 */
+  var postModal = document.getElementById('postModal');
+  var postBtn = document.getElementById('postBtn');
+  var postCancel = document.getElementById('postCancel');
+  var postConfirm = document.getElementById('postConfirm');
+  var postInput = document.getElementById('postInput');
+  function openModal(){
+    postModal.classList.add('show');
+    setTimeout(function(){ postInput.focus(); }, 200);
+  }
+  function closeModal(){
+    postModal.classList.remove('show');
+  }
+  postBtn.addEventListener('click', openModal);
+  postCancel.addEventListener('click', function(){ closeModal(); showToast('已取消发布'); });
+  postConfirm.addEventListener('click', function(){
+    var v = postInput.value.trim();
+    if(v.length < 4){
+      showToast('请至少输入 4 个字描述你的问题');
+      return;
+    }
+    closeModal();
+    postInput.value = '';
+    showToast('问题已提交，社区版主将尽快审核');
+  });
+  postModal.addEventListener('click', function(e){
+    if(e.target === postModal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeModal(); }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = ['topics','posts','scene','faq','about'];
+  var navLinks = document.querySelectorAll('nav.main a');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 140;
+    var activeId = sections[0];
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) activeId = id;
+    });
+    navLinks.forEach(function(a){
+      var target = a.getAttribute('href').slice(1);
+      a.classList.toggle('active', target === activeId);
+    });
+  }, {passive:true});
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "天津论坛社区",
+      "url": "https://www.tianjin-forum.example/",
+      "description": "天津论坛社区是面向天津本地居民的交流平台，涵盖海河生活、津门美食、问答互助与同城活动。",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.tianjin-forum.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "天津论坛社区",
+      "url": "https://www.tianjin-forum.example/",
+      "description": "聚焦天津本地生活经验、同城活动与问答互助的城市交流社区。",
+      "areaServed": {
+        "@type": "City",
+        "name": "天津"
+      },
+      "foundingDate": "2019-05-01"
+    }
+  ]
+}
+</script>
+</body>
+</html>
